@@ -40,7 +40,6 @@ async function load(id) {
   $('msg').textContent = 'Cocokkan nama dan tanggal di bawah ini dengan dokumen yang Anda pegang.';
   for (const k of ['nama', 'penandatangan', 'id']) $(k).textContent = rec[k];
   $('tanggal').textContent = TTD.tanggal(rec.tanggal);
-  $('source').href = `https://github.com/${TTD.owner}/${TTD.repo}/blob/HEAD/data/${id}.json`;
   $('found').hidden = $('check').hidden = false;
   $('file').onchange = async ev => {
     const f = ev.target.files[0];
