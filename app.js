@@ -124,8 +124,10 @@ async function stamp(doc, { url, id, date, signer, pos, pages }) {
 
     const s = Math.min(1, W / 300, H / 200);
     const w = 200 * s, h = 76 * s, gap = 24 * s;
-    const x = pos[1] === 'l' ? gap : pos[1] === 'r' ? W - w - gap : (W - w) / 2;
-    const y = pos[0] === 'b' ? gap : H - h - gap;
+    // Selain pojok, posisi bisa berupa titik '@x,y' (satuan pt dari kiri bawah halaman).
+    const [atX, atY] = pos[0] === '@' ? pos.slice(1).split(',').map(Number) : [];
+    const x = atX ?? (pos[1] === 'l' ? gap : pos[1] === 'r' ? W - w - gap : (W - w) / 2);
+    const y = atY ?? (pos[0] === 'b' ? gap : H - h - gap);
 
     page.pushOperators(pushGraphicsState(), concatTransformationMatrix(...m));
     page.drawRectangle({ x, y, width: w, height: h, color: rgb(1, 1, 1), borderColor: rgb(.6, .64, .7), borderWidth: .6 * s });
