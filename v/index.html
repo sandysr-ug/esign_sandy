@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pemeriksaan dokumen</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <h1 id="title">Memeriksa barcode...</h1>
+  <p id="msg"></p>
+  <section id="found" class="card" hidden>
+    <dl>
+      <dt>Nama dokumen</dt><dd id="nama"></dd>
+      <dt>Tanggal</dt><dd id="tanggal"></dd>
+      <dt>Ditandatangani oleh</dt><dd id="penandatangan"></dd>
+      <dt>Nomor barcode</dt><dd id="id"></dd>
+    </dl>
+    <p style="margin-top:18px"><a id="source">Lihat catatan di GitHub</a></p>
+  </section>
+  <section id="check" class="card" hidden>
+    <h2>Cek keaslian file</h2>
+    <p class="muted">Pilih file PDF yang Anda terima. File diperiksa di perangkat ini dan tidak diunggah.</p>
+    <label>File PDF <input id="file" type="file" accept="application/pdf,.pdf"></label>
+    <p id="result" role="status" style="margin-top:12px"></p>
+  </section>
+</main>
+<script src="../common.js"></script>
+<script src="verify.js"></script>
+</body>
+</html>

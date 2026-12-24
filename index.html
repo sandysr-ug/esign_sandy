@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanda tangan barcode</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Tanda tangan barcode</h1>
+  <p>Masukkan dokumen, dan barcode unik langsung ditempel di dalamnya.</p>
+
+  <form id="setup" class="card" hidden>
+    <h2>Pengaturan</h2>
+    <label>Nama penanda tangan
+      <input id="signer" required maxlength="60" autocomplete="name">
+    </label>
+    <br>
+    <label>Token GitHub
+      <input id="token" type="password" required autocomplete="off" placeholder="github_pat_...">
+    </label>
+    <br>
+    <p class="muted">Token memberi izin menyimpan catatan ke repo <b id="repoName"></b>. Token hanya disimpan di browser ini.</p>
+    <details class="muted">
+      <summary>Cara membuat token</summary>
+      <ol>
+        <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">halaman token GitHub</a>.</li>
+        <li>Pada "Repository access", pilih "Only select repositories", lalu pilih repo ini saja.</li>
+        <li>Pada "Permissions", tambahkan "Contents" dengan akses "Read and write".</li>
+        <li>Klik "Generate token", salin, lalu tempel di atas.</li>
+      </ol>
+    </details>
+    <div class="row"><button class="main">Simpan pengaturan</button></div>
+    <p id="setupMsg" class="bad" role="alert"></p>
+  </form>
+
+  <section id="app" hidden>
+    <div class="card">
+      <div class="grid">
+        <label>Tanggal dokumen <input id="date" type="date" required></label>
+        <label>Posisi barcode
+          <select id="pos">
+            <option value="br">Kanan bawah</option>
+            <option value="bc">Tengah bawah</option>
+            <option value="bl">Kiri bawah</option>
+            <option value="tr">Kanan atas</option>
+            <option value="tl">Kiri atas</option>
+          </select>
+        </label>
+        <label>Halaman
+          <select id="pages">
+            <option value="last">Terakhir</option>
+            <option value="first">Pertama</option>
+            <option value="all">Semua</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <label class="drop" id="drop">
+      Pilih atau seret dokumen ke sini
+      <input id="files" type="file" multiple accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png">
+      <span class="muted" style="display:block;font-weight:400">PDF, JPG, atau PNG. Bisa beberapa sekaligus.</span>
+    </label>
+    <p class="muted" style="margin-top:12px">Isi dokumen tidak diunggah. Nama dokumen, tanggal, dan nama Anda tersimpan di GitHub dan bisa dilihat publik.</p>
+    <div id="results" aria-live="polite"></div>
+    <p style="margin-top:24px"><button id="openSetup" type="button">Ubah pengaturan</button></p>
+  </section>
+</main>
+<script src="lib/pdf-lib.min.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
