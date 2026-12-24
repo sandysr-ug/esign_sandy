@@ -98,7 +98,7 @@ function fit(font, text, size, max) {
   return t + '...';
 }
 
-async function stamp(doc, { url, id, date, signer, pos, pages }) {
+async function stamp(doc, { url, date, signer, pos, pages }) {
   const { StandardFonts, rgb, pushGraphicsState, popGraphicsState, concatTransformationMatrix } = PDFLib;
   const font = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -144,11 +144,10 @@ async function stamp(doc, { url, id, date, signer, pos, pages }) {
     const tx = x + 78 * s, max = 114 * s;
     const line = (text, size, up, f = font) =>
       page.drawText(fit(f, text, size * s, max), { x: tx, y: y + up * s, size: size * s, font: f, color: ink });
-    line('Ditandatangani oleh', 7, 58);
-    line(signer, 9.5, 45, bold);
-    line(TTD.tanggal(date), 8, 32);
-    line(id, 8, 20);
-    line('Pindai untuk memeriksa', 6.5, 9);
+    line('Ditandatangani oleh', 7, 55);
+    line(signer, 9.5, 41, bold);
+    line(TTD.tanggal(date), 8, 27);
+    line('Pindai untuk memeriksa', 6.5, 14);
     page.pushOperators(popGraphicsState());
   }
 }
@@ -167,7 +166,7 @@ async function processFile(file, opts, card) {
     const id = newId();
     const url = `${TTD.base}v/?id=${id}`;
     const doc = await toPdf(file);
-    await stamp(doc, { ...opts, id, url });
+    await stamp(doc, { ...opts, url });
     const out = await doc.save();
     const nama = file.name.replace(/\.[^.]+$/, '');
     const record = {
