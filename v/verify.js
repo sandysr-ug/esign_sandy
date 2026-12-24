@@ -1,12 +1,13 @@
 const $ = id => document.getElementById(id);
 
-// GitHub Pages perlu sekitar satu menit untuk memuat catatan baru,
-// jadi catatan juga dicari langsung di repo.
+// GitHub Pages perlu sekitar satu menit untuk memuat catatan baru, jadi catatan juga
+// dicari langsung di repo. Pages didahulukan karena salinan di sana selalu diperbarui,
+// sedangkan raw.githubusercontent.com bisa menahan versi lama sekitar lima menit.
 async function load(id) {
   let offline = false;
   for (const url of [
-    `https://raw.githubusercontent.com/${TTD.owner}/${TTD.repo}/HEAD/data/${id}.json`,
     `${TTD.base}data/${id}.json`,
+    `https://raw.githubusercontent.com/${TTD.owner}/${TTD.repo}/HEAD/data/${id}.json`,
   ]) {
     try {
       const r = await fetch(url, { cache: 'no-cache' });
